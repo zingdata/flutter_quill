@@ -48,6 +48,10 @@ class QuillEditorConfig {
     this.maxContentWidth,
     this.customStyles,
     this.textCapitalization = TextCapitalization.sentences,
+    // Added by Raza: iOS autocorrect fix - make autocorrect and enableSuggestions configurable
+    this.autocorrect = true,
+    this.enableSuggestions = true,
+    // End of Raza's addition
     this.keyboardAppearance,
     this.scrollPhysics,
     this.onLaunchUrl,
@@ -313,6 +317,20 @@ class QuillEditorConfig {
   /// Defaults to [TextCapitalization.sentences]. Must not be `null`.
   final TextCapitalization textCapitalization;
 
+  // Added by Raza: iOS autocorrect fix - property declarations
+  /// Whether to enable autocorrection.
+  ///
+  /// Defaults to true.
+  final bool autocorrect;
+
+  /// Whether to show input suggestions as the user types.
+  ///
+  /// This flag only affects Android and iOS. On other platforms, it is ignored.
+  ///
+  /// Defaults to true. Must not be null.
+  final bool enableSuggestions;
+  // End of Raza's addition
+
   /// The appearance of the keyboard.
   ///
   /// This setting is only honored on iOS devices.
@@ -500,6 +518,10 @@ class QuillEditorConfig {
     DefaultStyles? customStyles,
     bool? expands,
     TextCapitalization? textCapitalization,
+    // Added by Raza: iOS autocorrect fix - copyWith parameters
+    bool? autocorrect,
+    bool? enableSuggestions,
+    // End of Raza's addition
     Brightness? keyboardAppearance,
     ScrollPhysics? scrollPhysics,
     ValueChanged<String>? onLaunchUrl,
@@ -563,6 +585,10 @@ class QuillEditorConfig {
       customStyles: customStyles ?? this.customStyles,
       expands: expands ?? this.expands,
       textCapitalization: textCapitalization ?? this.textCapitalization,
+      // Added by Raza: iOS autocorrect fix - copyWith implementation
+      autocorrect: autocorrect ?? this.autocorrect,
+      enableSuggestions: enableSuggestions ?? this.enableSuggestions,
+      // End of Raza's addition
       keyboardAppearance: keyboardAppearance ?? this.keyboardAppearance,
       scrollPhysics: scrollPhysics ?? this.scrollPhysics,
       onLaunchUrl: onLaunchUrl ?? this.onLaunchUrl,

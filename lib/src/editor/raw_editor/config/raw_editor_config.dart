@@ -43,6 +43,10 @@ class QuillRawEditorConfig {
     this.contextMenuBuilder = defaultContextMenuBuilder,
     this.showSelectionHandles = false,
     this.textCapitalization = TextCapitalization.none,
+    // Added by Raza: iOS autocorrect fix - make autocorrect and enableSuggestions configurable
+    this.autocorrect = true,
+    this.enableSuggestions = true,
+    // End of Raza's addition
     this.maxHeight,
     this.minHeight,
     this.maxContentWidth,
@@ -264,6 +268,20 @@ class QuillRawEditorConfig {
   ///
   ///  * [TextCapitalization], for a description of each capitalization behavior
   final TextCapitalization textCapitalization;
+
+  // Added by Raza: iOS autocorrect fix - property declarations
+  /// Whether to enable autocorrection.
+  ///
+  /// Defaults to true.
+  final bool autocorrect;
+
+  /// Whether to show input suggestions as the user types.
+  ///
+  /// This flag only affects Android and iOS. On other platforms, it is ignored.
+  ///
+  /// Defaults to true. Must not be null.
+  final bool enableSuggestions;
+  // End of Raza's addition
 
   /// The maximum height this editor can have.
   ///

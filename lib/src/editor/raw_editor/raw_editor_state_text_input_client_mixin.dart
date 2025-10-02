@@ -83,7 +83,10 @@ mixin RawEditorStateTextInputClientMixin on EditorState
           inputType: TextInputType.multiline,
           readOnly: widget.config.readOnly,
           inputAction: widget.config.textInputAction,
-          enableSuggestions: !widget.config.readOnly,
+          // Added by Raza: iOS autocorrect fix - use configurable autocorrect and enableSuggestions
+          autocorrect: widget.config.autocorrect,
+          enableSuggestions: widget.config.enableSuggestions,
+          // End of Raza's addition
           keyboardAppearance: createKeyboardAppearance(),
           textCapitalization: widget.config.textCapitalization,
           allowedMimeTypes: widget.config.contentInsertionConfiguration == null
